@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurahivka RP | Офіційний сайт</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: white; text-align: center;
+            /* Фон має бути названий background.png і лежати в тій же папці, що і index.html */
+            background: url('background.png') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        .glass-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 50px; border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            position: absolute;
+            transition: transform 0.3s ease-out;
+            max-width: 450px; width: 85%;
+            z-index: 10;
+        }
+
+        h1 { font-size: 2.8rem; margin-bottom: 5px; color: #ffcc00; text-shadow: 0 0 15px rgba(255, 204, 0, 0.4); }
+        p { font-size: 1rem; margin-bottom: 30px; color: #ccc; }
+
+        .ip-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px; border-radius: 12px;
+            border: 1px solid #ffcc00;
+            font-size: 1.3rem; margin-bottom: 30px;
+            cursor: pointer; transition: 0.3s;
+        }
+        .ip-box:hover { background: rgba(255, 255, 255, 0.15); }
+
+        /* Вертикальна група кнопок */
+        .btn-group { display: flex; flex-direction: column; gap: 15px; }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white; padding: 16px;
+            text-decoration: none; border-radius: 15px;
+            font-weight: 600; font-size: 1rem;
+            transition: 0.3s; border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn:hover { background: #ffcc00; color: black; transform: scale(1.03); }
+        
+        /* Кнопка VIP */
+        .btn-primary { background: #ffcc00; color: black; }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card" id="card">
+        <h1>Kurahivka RP</h1>
+        <p>Поринь в унікальну атмосферу рольової гри</p>
+        
+        <div class="ip-box" onclick="copyIp()">
+            IP: <b id="ip-text">26.113.37.3:25565</b>
+        </div>
+        
+        <div class="btn-group">
+            <a href="https://llaun.ch/installer" class="btn">📥 Завантажити лаунчер</a>
+            <a href="https://drive.usercontent.google.com/download?id=1_pPXEIE8jxZSd-JgRuWdinFyltQok5oU&export=download&authuser=0" class="btn">📦 Завантажити моди</a>
+            <a href="ПОСИЛАННЯ_НА_ЮТУБ" class="btn" target="_blank">📹 Як почати грати</a>
+            <a href="https://discord.gg/u6ugJ4aZh6" class="btn">💬 Discord сервера</a>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        // Ефект плавання за курсором
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 40;
+            const y = (window.innerHeight / 2 - e.pageY) / 40;
+            card.style.transform = `translate(${-x}px, ${-y}px)`;
+        });
+
+        // Копіювання IP
+        function copyIp() {
+            navigator.clipboard.writeText("26.113.37.3:25565");
+            alert("IP скопійовано у буфер обміну!");
+        }
+    </script>
+</body>
+</html>
